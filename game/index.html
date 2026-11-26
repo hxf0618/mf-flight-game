@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kestrel Isles: Air Rally</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+<canvas id="hud"></canvas>
+<div id="cockpit-frame" class="hidden"></div>
+
+<section id="title" class="screen">
+  <div class="brand">
+    <div class="kicker">AN ISLAND-HOPPING AIR RALLY</div>
+    <h1>KESTREL <span>ISLES</span></h1>
+    <p class="tagline">Take off from Kestrel Field, thread eleven gates across the archipelago, and bring her home on runway 36.</p>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <h2>FLY</h2>
+      <ul>
+        <li><b>W / S</b> or <b>&uarr; / &darr;</b> pitch</li>
+        <li><b>A / D</b> or <b>&larr; / &rarr;</b> roll</li>
+        <li><b>Q / E</b> rudder</li>
+        <li><b>Mouse</b> steer &middot; click to capture</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>ENGINE</h2>
+      <ul>
+        <li><b>Shift / Ctrl</b> throttle</li>
+        <li><b>Wheel</b> throttle</li>
+        <li><b>B</b> wheel brakes</li>
+        <li><b>C</b> cockpit / chase view</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>RALLY</h2>
+      <ul>
+        <li>Cyan gate is next</li>
+        <li>Each gate <b>+100</b>, fast laps pay more</li>
+        <li>Land softly for the <b>landing bonus</b></li>
+        <li><b>P</b> pause &middot; <b>M</b> mute &middot; <b>R</b> restart</li>
+      </ul>
+    </div>
+  </div>
+  <button id="start" class="go">PRESS ENTER OR CLICK TO FLY</button>
+  <div id="best" class="best"></div>
+</section>
+
+<section id="finish" class="screen hidden">
+  <div class="kicker" id="finish-kicker">RALLY COMPLETE</div>
+  <h1 id="finish-title">WELCOME HOME</h1>
+  <div class="results">
+    <div><span>GATES</span><b id="r-gates">0/11</b></div>
+    <div><span>TIME</span><b id="r-time">00:00.0</b></div>
+    <div><span>TOUCHDOWN</span><b id="r-landing">-</b></div>
+    <div><span>SCORE</span><b id="r-score">0</b></div>
+  </div>
+  <div class="grade" id="r-grade">A</div>
+  <button id="again" class="go">PRESS ENTER TO FLY AGAIN</button>
+</section>
+
+<div id="paused" class="banner hidden">PAUSED &middot; P TO RESUME</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

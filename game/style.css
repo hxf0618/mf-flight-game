@@ -1,0 +1,58 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0c1a26; font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #eef6ff; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#hud { pointer-events: none; }
+.hidden { display: none !important; }
+
+.screen {
+  position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 22px; text-align: center;
+  background: radial-gradient(ellipse at 50% 40%, rgba(8, 20, 34, 0.15), rgba(4, 10, 18, 0.72));
+}
+.kicker { letter-spacing: 0.35em; font-size: 15px; font-weight: 700; color: #ffc861; text-shadow: 0 2px 8px #000; }
+h1 {
+  margin: 6px 0 0; font-size: 104px; line-height: 0.95; letter-spacing: 0.06em; font-weight: 900;
+  color: #ffffff; text-shadow: 0 6px 0 #c2362b, 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+h1 span { color: #5ff4ff; text-shadow: 0 6px 0 #145a7a, 0 10px 30px rgba(0, 0, 0, 0.6); }
+.tagline { max-width: 640px; margin: 14px auto 0; font-size: 19px; line-height: 1.45; text-shadow: 0 2px 6px #000; }
+.cards { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; }
+.card {
+  width: 250px; padding: 14px 18px; text-align: left; border-radius: 14px;
+  background: rgba(8, 18, 28, 0.72); border: 1px solid rgba(140, 220, 255, 0.35);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+.card h2 { margin: 0 0 8px; font-size: 14px; letter-spacing: 0.25em; color: #6dffb0; }
+.card ul { margin: 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.7; }
+.card b { color: #ffc861; }
+.go {
+  margin-top: 4px; padding: 14px 34px; font: 800 18px/1 inherit; letter-spacing: 0.12em; cursor: pointer;
+  color: #08141c; background: linear-gradient(#7ff8ff, #2bc6e0); border: none; border-radius: 40px;
+  box-shadow: 0 0 24px rgba(95, 244, 255, 0.6); animation: pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse { 50% { box-shadow: 0 0 40px rgba(95, 244, 255, 0.95); } }
+.best { font-size: 14px; color: #b7c3cc; min-height: 18px; }
+
+.results { display: flex; gap: 16px; }
+.results div {
+  min-width: 150px; padding: 14px 18px; border-radius: 12px; background: rgba(8, 18, 28, 0.78);
+  border: 1px solid rgba(140, 220, 255, 0.35);
+}
+.results span { display: block; font-size: 12px; letter-spacing: 0.25em; color: #6dffb0; margin-bottom: 6px; }
+.results b { font: 800 28px "Consolas", "DejaVu Sans Mono", monospace; color: #ffffff; }
+.grade {
+  width: 120px; height: 120px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 72px; font-weight: 900; color: #08141c; background: radial-gradient(#fff4c2, #ffc861);
+  box-shadow: 0 0 40px rgba(255, 200, 97, 0.8);
+}
+.banner {
+  position: fixed; top: 45%; left: 50%; transform: translate(-50%, -50%); padding: 14px 30px; border-radius: 10px;
+  background: rgba(4, 10, 18, 0.8); font-weight: 800; letter-spacing: 0.2em;
+}
+#cockpit-frame {
+  position: fixed; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(100deg, rgba(20, 22, 26, 0.96) 0 4.5%, transparent 4.6%) left / 100% 100% no-repeat,
+    linear-gradient(-100deg, rgba(20, 22, 26, 0.96) 0 4.5%, transparent 4.6%) right / 100% 100% no-repeat,
+    linear-gradient(180deg, rgba(20, 22, 26, 0.96) 0 1.2%, transparent 1.3%) top / 100% 100% no-repeat;
+}
